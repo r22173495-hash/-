@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finle Store</title>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Cairo:wght@600&display=swap" rel="stylesheet">
+
+<style>
+:root { --main-color: #C2185B; --soft-bg: #fff5f8; }
+
+* { margin: 0 !important; padding: 0 !important; box-sizing: border-box; }
+
+body {
+    font-family: 'Tajawal', sans-serif;
+    background: var(--soft-bg);
+    color: #333;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+}
+
+header {
+    background: white;
+    padding: 15px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    position: relative;
+    z-index: 1000;
+}
+
+.logo-area { display: flex; align-items: center; gap: 15px; cursor: pointer; }
+.logo-area img { height: 55px; width: 55px; border-radius: 12px; object-fit: cover; }
+.logo-area h2 { font-family: 'Cairo'; font-size: 1.5rem; color: var(--main-color); }
+
+.nav-icons { display: flex; gap: 25px; font-size: 1.3rem; color: #444; }
+.nav-icons i { cursor: pointer; transition: 0.3s; }
+.nav-icons i:hover { color: var(--main-color); }
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 30px;
+    text-align: center;
+}
+
+.modal-btn {
+    background: var(--main-color);
+    color: black;
+    border: none;
+    padding: 12px;
+    width: 100%;
+    border-radius: 15px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 1.1rem;
+    margin-top: 10px;
+}
+
+.hero-banner {
+    width: 92%;
+    margin: 25px auto;
+    height: 320px;
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    overflow: hidden;
+    box-shadow: 0 15px 35px rgba(194, 24, 91, 0.2);
+    background: linear-gradient(135deg, var(--main-color), #ec407a);
+}
+
+.sections-bar {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 0 5%;
+}
+
+.sec-item {
+    background: white;
+    padding: 14px 35px;
+    border-radius: 30px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.4s;
+}
+
+.sec-item.active {
+    background: var(--main-color);
+    color: white;
+}
+
+.main-display {
+    width: 90%;
+    margin: 40px auto;
+    padding: 60px;
+    background: white;
+    border-radius: 40px;
+    text-align: center;
+    border: 3px dashed #f0cada;
+}
+
+.btn-next {
+    display: inline-block;
+    padding: 20px 60px;
+    background-color: var(--main-color);
+    color: black;
+    border-radius: 50px;
+    font-size: 1.3rem;
+    font-weight: bold;
+    text-decoration: none;
+    margin-top: 30px;
+    cursor: pointer;
+    border: none;
+}
+
+footer {
+    text-align: center;
+    padding: 40px;
+    background: white;
+    margin-top: 50px;
+}
+</style>
+</head>
+<body>
+
+<!-- المودالات -->
+<div id="accountM" class="modal">
+    <div class="modal-content">
+        <h3>الملف الشخصي 👤</h3>
+        <input type="text" id="nameInp" placeholder="أدخل اسمك هنا..." style="width:100%; padding:10px; margin:15px 0; border-radius:10px; border:1px solid #ddd;">
+        <button class="modal-btn" onclick="saveU()">حفظ الاسم</button>
+        <p onclick="closeAll()" style="margin-top:15px; cursor:pointer; color:gray;">إغلاق</p>
+    </div>
+</div>
+
+<div id="searchM" class="modal">
+    <div class="modal-content">
+        <h3>البحث 🔍</h3>
+        <input type="text" placeholder="ابحث..." style="width:100%; padding:10px; margin:15px 0; border-radius:10px; border:1px solid #ddd;">
+        <button class="modal-btn" onclick="closeAll()">بحث</button>
+    </div>
+</div>
+
+<div id="favM" class="modal">
+    <div class="modal-content">
+        <h3>المفضلة ❤️</h3>
+        <p style="margin:20px 0;">القائمة فارغة</p>
+        <button class="modal-btn" onclick="closeAll()">إغلاق</button>
+    </div>
+</div>
+
+<div id="cartM" class="modal">
+    <div class="modal-content">
+        <h3>السلة 🛒</h3>
+        <p style="margin:20px 0;">السلة فارغة</p>
+        <button class="modal-btn" onclick="closeAll()">إغلاق</button>
+    </div>
+</div>
+
+<header>
+    <div class="logo-area" onclick="location.reload()">
+        <img id="storeLogo" src="">
+        <h2 id="storeName">Store</h2>
+    </div>
+    <div class="nav-icons">
+        <i class="fas fa-search" onclick="openM('searchM')"></i>
+        <i class="fas fa-heart" onclick="openM('favM')"></i>
+        <i class="fas fa-shopping-cart" onclick="openM('cartM')"></i>
+        <i class="fas fa-user-circle" onclick="openM('accountM')"></i>
+    </div>
+</header>
+
+<div class="hero-banner" id="bannerBg">
+    <h2 id="welcomeTitle">مرحباً بك</h2>
+    <p>عالم من الاختيارات تليق بك ✨</p>
+</div>
+
+<div class="sections-bar">
+    <div class="sec-item active" onclick="goSec(this,'الرئيسية')">الرئيسية</div>
+    <div class="sec-item" onclick="goSec(this,'وصل حديثاً')">وصل حديثاً</div>
+    <div class="sec-item" onclick="goSec(this,'الأكثر مبيعاً')">الأكثر مبيعاً</div>
+    <div class="sec-item" onclick="goSec(this,'العروض')">العروض 🔥</div>
+</div>
+
+<div class="main-display" id="displayArea">
+    <i class="fas fa-gem" style="font-size:5rem; color:#f0cada; margin-bottom:20px;"></i>
+    <h1 id="displayTitle">أهلاً بك في متجرك</h1>
+    <p>واجهة متجرك جاهزة، ابدأ الآن بإضافة منتجاتك!</p>
+    <a href="#" class="btn-next">إضافة منتجاتك <i class="fas fa-magic"></i></a>
+</div>
+
+<footer>
+    <p>صنع بكل حب بواسطة <b>الهوية المبتكرة</b> © 2026</p>
+</footer>
+
+<script>
+function loadData() {
+    const savedName = localStorage.getItem('userName');
+    const storeName = localStorage.getItem('finalStoreName') || "متجري";
+    const logo = localStorage.getItem('finalLogo') || "";
+    const color = localStorage.getItem('finalColor') || "#C2185B";
+
+    document.getElementById('storeName').innerText =
+        savedName ? savedName : storeName;
+
+    document.getElementById('welcomeTitle').innerText =
+        savedName ? "مرحباً، " + savedName : "مرحباً بكم في " + storeName;
+
+    if (logo) {
+        document.getElementById('storeLogo').src = logo;
+    }
+
+    document.documentElement.style.setProperty('--main-color', color);
+
+    // التصحيح هنا
+    document.getElementById('bannerBg').style.background =
+        `linear-gradient(135deg, ${color}, #ec407a)`;
+}
+
+window.onload = loadData;
+
+function openM(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeAll() {
+    document.querySelectorAll('.modal')
+        .forEach(m => m.style.display = "none");
+}
+
+function saveU() {
+    const nameVal = document.getElementById('nameInp').value;
+
+    if (nameVal.trim() !== "") {
+        localStorage.setItem('userName', nameVal);
+        loadData();
+        closeAll();
+        document.getElementById('nameInp').value = "";
+    } else {
+        alert("يرجى إدخال الاسم أولاً");
+    }
+}
+
+function goSec(el, type) {
+    document.querySelectorAll('.sec-item')
+        .forEach(s => s.classList.remove('active'));
+
+    el.classList.add('active');
+    document.getElementById('displayTitle').innerText =
+        "قسم " + type;
+
+    window.scrollTo({
+        top: document.getElementById('displayArea').offsetTop - 50,
+        behavior: "smooth"
+    });
+}
+</script>
+
+</body>
+</html>

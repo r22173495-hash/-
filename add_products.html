@@ -1,0 +1,191 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - الهوية المبتكرة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --main-color: #C2185B; 
+            --soft-bg: #fff5f8; 
+            --dark-pink: #880E4F; /* هذا هو اللون الوردي الغامق جداً */
+        }
+        body { font-family: 'Tajawal', sans-serif; margin: 0; background: var(--soft-bg); padding-bottom: 50px; }
+        
+        .container { max-width: 850px; margin: 30px auto; padding: 20px; }
+        .card { background: white; padding: 40px; border-radius: 35px; box-shadow: 0 15px 45px rgba(0,0,0,0.06); border: 1px solid #fceef5; position: relative; }
+        
+        /* جعل العنوان الرئيسي في الأعلى وردي غامق */
+        h2 { color: var(--dark-pink); text-align: center; border-bottom: 2px solid var(--soft-bg); padding-bottom: 20px; font-weight: bold; }
+        
+        /* جعل جميع عناوين الحقول وردي غامق وواضح */
+        label { display: block; margin: 20px 0 10px; font-weight: bold; color: var(--dark-pink); font-size: 1.1rem; }
+        
+        input, textarea, select { 
+            width: 100%; padding: 15px; border-radius: 15px; border: 2px solid #f2f2f2; 
+            font-family: 'Tajawal'; outline: none; box-sizing: border-box; transition: 0.3s;
+        }
+        input:focus, select:focus { border-color: var(--main-color); }
+
+        #customCatWrapper { display: none; margin-top: 10px; animation: slideDown 0.3s ease; }
+
+        .action-group { display: flex; gap: 15px; margin-top: 40px; }
+        .btn-preview { flex: 1; background: #f0f0f0; color: #333; border: none; padding: 18px; border-radius: 50px; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .btn-publish { flex: 2; background: var(--main-color); color: white; border: none; padding: 18px; border-radius: 50px; font-size: 1.2rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        
+        #previewModal { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            background: rgba(0,0,0,0.7); z-index: 2000; justify-content: center; align-items: center; 
+        }
+        .modal-content { 
+            background: white; width: 90%; max-width: 400px; padding: 25px; border-radius: 30px; 
+            text-align: center; animation: zoomIn 0.3s ease;
+        }
+
+        /* تنسيق منطقة الخيارات والأوزان لتكون وردي غامق */
+        #smartSizesArea {
+            display:none; 
+            margin-top: 15px; 
+            background: #fffcfd; 
+            padding: 20px; 
+            border-radius: 20px; 
+            border: 2px dashed var(--main-color);
+        }
+        
+        #sizeTitle { 
+            margin:0 0 10px 0; 
+            color: var(--dark-pink); 
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .helper-text {
+            font-size: 0.9rem; 
+            color: var(--dark-pink); /* النص اللي كان مو باين في الصورة */
+            margin-bottom: 12px;
+            font-weight: bold;
+        }
+
+        .tag { 
+            background: #fceef5; 
+            color: var(--dark-pink); 
+            padding: 8px 18px; 
+            border-radius: 12px; 
+            font-size: 0.9rem; 
+            margin: 5px; 
+            display: inline-block; 
+            font-weight: bold;
+            border: 1.5px solid var(--main-color);
+        }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2><i class="fas fa-edit"></i> إضافة وتجهيز المنتج</h2>
+        
+        <label>اسم المنتج:</label>
+        <input type="text" id="pName" oninput="smartDetect()" placeholder="قهوة، عطر، فستان...">
+
+        <label>اختاري القسم:</label>
+        <select id="pCategory" onchange="toggleCustomCat()">
+            <option value="الكل">الكل</option>
+            <option value="وصل حديثاً">وصل حديثاً ✨</option>
+            <option value="الأكثر مبيعاً">الأكثر مبيعاً 🔥</option>
+            <option value="التخفيضات">التخفيضات 🏷️</option>
+            <option value="custom"> + إضافة قسم مخصص جديد...</option>
+        </select>
+
+        <div id="customCatWrapper">
+            <label>اسم القسم الجديد:</label>
+            <input type="text" id="customCatName" placeholder="اكتبي اسم القسم">
+        </div>
+
+        <label>السعر الأساسي:</label>
+        <input type="number" id="pPrice" placeholder="0.00 ر.س">
+
+        <label>وصف المنتج التفصيلي:</label>
+        <textarea id="pDesc" rows="3" placeholder="اكتبي تفاصيل المنتج هنا..."></textarea>
+
+        <div id="smartSizesArea">
+            <h5 id="sizeTitle"></h5>
+            <p class="helper-text">(سيتم مضاعفة السعر تلقائياً عند اختيار الحجم الأكبر في المتجر)</p>
+            <div id="sizeList"></div>
+        </div>
+
+        <label>صورة المنتج:</label>
+        <input type="file" id="pImg" accept="image/*" onchange="previewImage(event)">
+
+        <div class="action-group">
+            <button class="btn-preview" onclick="showModal()"><i class="fas fa-eye"></i> معاينة</button>
+            <button class="btn-publish" onclick="handlePublish()">نشر المنتج <i class="fas fa-check"></i></button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let currentImgData = "";
+
+    function toggleCustomCat() {
+        const select = document.getElementById('pCategory');
+        const wrapper = document.getElementById('customCatWrapper');
+        wrapper.style.display = (select.value === 'custom') ? 'block' : 'none';
+    }
+
+    function smartDetect() {
+        const nameValue = document.getElementById('pName').value.toLowerCase();
+        const sizeBox = document.getElementById('smartSizesArea');
+        const sizeList = document.getElementById('sizeList');
+        const sizeTitle = document.getElementById('sizeTitle');
+        
+        sizeList.innerHTML = "";
+        let options = [];
+        let found = false;
+
+        if (nameValue.includes('قهوة') || nameValue.includes('مكسرات') || nameValue.includes('بن')) {
+            sizeTitle.innerText = "الأوزان المتاحة:";
+            options = ['50g', '100g'];
+            found = true;
+        } else if (nameValue.includes('عطر') || nameValue.includes('مسك') || nameValue.includes('ملي')) {
+            sizeTitle.innerText = "الأحجام المتاحة:";
+            options = ['50ml', '100ml'];
+            found = true;
+        }
+
+        if (found) {
+            sizeBox.style.display = "block";
+            options.forEach(s => sizeList.innerHTML += `<span class="tag">${s}</span>`);
+            localStorage.setItem('tempOptions', JSON.stringify(options));
+        } else {
+            sizeBox.style.display = "none";
+            localStorage.removeItem('tempOptions');
+        }
+    }
+
+    function previewImage(event) {
+        const reader = new FileReader();
+        reader.onload = function(){ currentImgData = reader.result; };
+        reader.readAsDataURL(event.target.files[0]);
+    }
+
+    function handlePublish() {
+        const name = document.getElementById('pName').value;
+        const price = document.getElementById('pPrice').value;
+        if(!name || !currentImgData || !price) {
+            alert("يرجى إكمال كافة البيانات!");
+            return;
+        }
+        alert("تم الحفظ بنجاح!");
+    }
+</script>
+</body>
+</html>
+https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css
+https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap

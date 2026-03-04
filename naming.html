@@ -1,0 +1,160 @@
+
+>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهوية المبتكرة - اختيار الاسم</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { background-color: #FFFAFC; margin: 0; font-family: 'Tajawal', sans-serif; color: #222; }
+        .header-nav { background-color: #ffffff; padding: 15px 5%; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #fceef5; }
+        .header-nav .logo-text { color: #C2185B; font-weight: 700; font-size: 1.4rem; }
+        .nav-links a { text-decoration: none; color: #555; margin: 0 10px; font-size: 0.9rem; font-weight: 500; }
+        .main-wrapper { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 40px 20px; }
+        .container { background: #ffffff; padding: 40px; border-radius: 40px; box-shadow: 0 15px 40px rgba(214, 51, 132, 0.08); width: 100%; max-width: 750px; text-align: center; border: 1px solid #fceef5; }
+        h2 { color: #C2185B; font-size: 2rem; margin-bottom: 30px; }
+        .form-group { text-align: right; margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; color: #C2185B; font-weight: 700; }
+        select { width: 100%; padding: 14px; border-radius: 15px; border: 1.5px solid #fceef5; font-family: 'Tajawal'; font-weight: 700; }
+        .generate-btn { background-color: #C2185B; color: white; border: none; padding: 14px 45px; border-radius: 35px; cursor: pointer; font-size: 1.1rem; font-weight: 700; }
+        .names-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; margin-top: 25px; max-height: 300px; overflow-y: auto; padding: 10px; }
+        .name-item { padding: 12px; background: #fff; border: 1px solid #ddd; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; }
+        .name-item:hover { border-color: #C2185B; color: #C2185B; }
+        .name-item.selected { background-color: #C2185B; color: white !important; border-color: #C2185B; }
+        .next-step-btn { background-color: transparent; color: #C2185B; border: 2px solid #C2185B; padding: 15px 60px; font-size: 1.2rem; border-radius: 35px; cursor: pointer; margin-top: 35px; display: none; font-weight: 700; }
+        .footer-section { text-align: center; padding: 20px; color: #777; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <div class="header-nav">
+        <div class="logo-nav"><span class="logo-text">الهوية المبتكرة</span></div>
+        <div class="nav-links">
+            <a href="index.html">الرئيسية</a>
+            <a href="naming.html" style="color: #C2185B;">الأسماء</a>
+            <a href="logo.html">تصميم اللوجو</a>
+        </div>
+    </div>
+    <div class="main-wrapper">
+        <div class="container">
+            <h2>توليد اسم المتجر</h2>
+            <div class="form-group">
+                <label>نوع المشروع:</label>
+                <select id="projectType">
+                    <option value="clothes">ملابس</option>
+                    <option value="coffee">قهوة</option>
+                    <option value="perfume">عطور</option>
+                    <option value="acc">إكسسوارات</option>
+                    <option value="makeup">مكياج</option>
+                    <option value="electronics">إلكترونيات</option>
+                    <option value="home">مستلزمات منزل</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>طابع الهوية:</label>
+                <select id="storeStyle">
+                    <option value="luxury">فخم</option>
+                    <option value="modern">عصري</option>
+                    <option value="creative">مبتكر</option>
+                    <option value="cute">لطيف</option>
+                    <option value="authentic">تراثي</option>
+                </select>
+            </div>
+            <button class="generate-btn" onclick="generateNames()">توليد الأسماء</button>
+            <div id="namesGrid" class="names-grid"></div>
+            <button id="nextBtn" class="next-step-btn" onclick="goToLogoDesign()">تصميم هوية المتجر</button>
+        </div>
+    </div>
+    <div class="footer-section">
+        <p>جميع الحقوق محفوظة لـ (اسم القروب) &copy; 2026</p>
+    </div>
+https://fonts.googleapis.com/css2?family=Tajawal:wght@300;500;700&display=swap
+    <script>
+        const database = {
+            clothes: {
+                luxury: { ar: ["مخمل", "سديم", "لارين", "نخبة", "جاه"], en: ["Velvet", "Elite", "Noble", "Grand", "Vogue"] },
+                cute: { ar: ["توليب", "همس", "سكر", "لولو", "غيمة"], en: ["Soft", "Pinky", "Cloud", "Candy", "Luna"] },
+                modern: { ar: ["أيقونة", "ترند", "مودرن", "فيجن", "بصمة"], en: ["Urban", "Trend", "Next", "Flow", "City"] },
+                authentic: { ar: ["إرث", "أصالة", "خيط", "عراقة", "نجد"], en: ["Legacy", "Roots", "Origin", "Ethnic", "Classic"] },
+                creative: { ar: ["فن", "خيال", "إلهام", "نمط", "رؤية"], en: ["Art", "Fusion", "Soul", "Vivid", "Edge"] }
+            },
+            coffee: {
+                luxury: { ar: ["إكسير", "رواق", "عميد", "سلطان", "صفوة"], en: ["Royal", "Grand", "Noble", "Crown", "Prime"] },
+                modern: { ar: ["مود", "موجة", "ركن", "حبة", "بلاك"], en: ["Bean", "Dose", "Steam", "Hub", "Brew"] },
+                creative: { ar: ["خيال", "مزاج", "نكهة", "فكرة", "رواق"], en: ["Artisan", "Spark", "Mood", "Echo", "Beyond"] },
+                cute: { ar: ["نونو", "رذاذ", "سعادة", "ورد", "كوكيز"], en: ["Sweet", "Tiny", "Cozy", "Honey", "Petal"] },
+                authentic: { ar: ["دلة", "جود", "سيف", "عز", "دار"], en: ["Heritage", "Legacy", "Desert", "Ancient", "Tradition"] }
+            },
+            perfume: {
+                luxury: { ar: ["عود", "طيب", "مسك", "عنبر", "هيبة"], en: ["Royal", "Elite", "Mist", "Gold", "Pure"] },
+                modern: { ar: ["نبض", "كاريزما", "طيف", "فيجن", "عصر"], en: ["Urban", "Vibe", "Neon", "Bold", "Icon"] },
+                creative: { ar: ["غموض", "سر", "إلهام", "بصمة", "روح"], en: ["Aura", "Soul", "Echo", "Dream", "Imagine"] },
+                cute: { ar: ["ورد", "لمسة", "نسيم", "حلم", "كاندي"], en: ["Soft", "Bloom", "Puff", "Daisy", "Honey"] },
+                authentic: { ar: ["عبق", "أصيلة", "بخور", "عتيق", "كادي"], en: ["Legacy", "Classic", "Roots", "History", "Origin"] }
+            },
+            acc: {
+                luxury: { ar: ["ماس", "عقد", "كنز", "تاج", "بريق"], en: ["Glow", "Spark", "Jewel", "Gems", "Shine"] },
+                modern: { ar: ["لينك", "تيتانيوم", "شاين", "بساطة", "ترند"], en: ["Link", "Edge", "Minimal", "Cyber", "Metro"] },
+                creative: { ar: ["تحفة", "زخرفة", "نادر", "فكرة", "مصاغ"], en: ["Craft", "Unique", "Fusion", "Master", "Spirit"] },
+                cute: { ar: ["خرز", "حلق", "قلب", "نجمة", "كرز"], en: ["Tiny", "Pearl", "Joy", "Moon", "Sugar"] },
+                authentic: { ar: ["فضة", "نقوش", "عراقة", "تراث", "نجد"], en: ["Legacy", "Ethnic", "Roots", "Ancient", "Desert"] }
+            },
+            makeup: {
+                luxury: { ar: ["باليت", "مخمل", "فاتنة", "جمال", "رقي"], en: ["Elite", "Glow", "Face", "Palette", "Velvet"] },
+                modern: { ar: ["لوك", "غلو", "أيقونة", "فيجن", "بيوتي"], en: ["Urban", "Next", "Smart", "Digital", "Bold"] },
+                creative: { ar: ["فن", "إبداع", "رؤية", "لوحة", "ابتكار"], en: ["Artisan", "Mood", "Edge", "Fusion", "Vivid"] },
+                cute: { ar: ["توت", "فراولة", "بونبون", "إشراق", "سُكر"], en: ["Pinky", "Sweet", "Baby", "Peach", "Flower"] },
+                authentic: { ar: ["كحل", "عكر", "أصيلة", "شرقية", "إرث"], en: ["Legacy", "Roots", "Classic", "Ethnic", "Desert"] }
+            },
+            electronics: {
+                luxury: { ar: ["أفق", "قمة", "إيليت", "برو", "فيوتشر"], en: ["Prime", "Apex", "Grand", "Horizon", "Tech"] },
+                modern: { ar: ["تك", "هب", "بكسل", "لاين", "كونكت"], en: ["Smart", "Cyber", "Pixel", "Stream", "Link"] },
+                creative: { ar: ["فكرة", "رؤية", "نمط", "إلهام", "مختبر"], en: ["Artisan", "Logic", "Vision", "Edge", "Spirit"] },
+                cute: { ar: ["كيوت", "نونو", "لاكي", "ميني", "سمارت"], en: ["Sugar", "Tiny", "Cozy", "Moon", "Soft"] },
+                authentic: { ar: ["عراقة", "جذور", "أساس", "كلاسيك", "مركز"], en: ["Heritage", "Legacy", "Base", "Roots", "History"] }
+            },
+            home: {
+                luxury: { ar: ["قصر", "سمو", "دار", "أنتيك", "روائع"], en: ["Palace", "Nest", "Manor", "Royal", "Interior"] },
+                modern: { ar: ["هوم", "لمسة", "ديكور", "فضاء", "عالمي"], en: ["Urban", "Simple", "Vibe", "Trend", "Living"] },
+                creative: { ar: ["فن", "زوايا", "إلهام", "نمط", "رؤية"], en: ["Artisan", "Mood", "Spirit", "Concept", "Edge"] },
+                cute: { ar: ["عش", "سُكر", "لطافة", "نجمة", "بيتي"], en: ["Sweet", "Cozy", "Cloud", "Honey", "Flower"] },
+                authentic: { ar: ["طيبين", "تراث", "عبق", "جذور", "أصالة"], en: ["Legacy", "Roots", "Classic", "Origin", "Tradition"] }
+            }
+        };
+
+        let chosenName = "";
+
+        function generateNames() {
+            const type = document.getElementById('projectType').value;
+            const style = document.getElementById('storeStyle').value;
+            const grid = document.getElementById('namesGrid');
+            grid.innerHTML = "";
+            
+            const currentData = database[type][style];
+            const allNames = [...currentData.ar, ...currentData.en];
+
+            allNames.forEach(name => {
+                const div = document.createElement('div');
+                div.className = 'name-item';
+                div.innerText = name;
+                div.onclick = function() {
+                    document.querySelectorAll('.name-item').forEach(el => el.classList.remove('selected'));
+                    div.classList.add('selected');
+                    chosenName = name;
+                    document.getElementById('nextBtn').style.display = 'inline-block';
+                };
+                grid.appendChild(div);
+            });
+        }
+
+        function goToLogoDesign() {
+            if (chosenName) {
+                localStorage.setItem('chosenStoreName', chosenName);
+                localStorage.setItem('projectType', document.getElementById('projectType').value);
+                window.location.href = 'logo.html';
+            }
+        }
+    </script>
+</body>
+</html>
+http://currentdata.ar/

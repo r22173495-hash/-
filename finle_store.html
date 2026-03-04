@@ -1,0 +1,150 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهوية المبتكرة</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Cairo:wght@600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div id="searchModal" class="modal">
+    <div class="modal-content">
+        <h3>البحث 🔍</h3>
+        <input type="text" id="srchInput" placeholder="ابحث هنا...">
+        <button class="btn-royal" onclick="closeAll()">بحث</button>
+    </div>
+</div>
+
+<div id="accountModal" class="modal">
+    <div class="modal-content">
+        <h3>إعدادات الحساب 👤</h3>
+        <input type="text" id="newStoreName" placeholder="اكتب اسم متجرك هنا...">
+        <button class="btn-royal" onclick="saveSettings()">حفظ</button>
+    </div>
+</div>
+
+<div id="cartSidebar" class="sidebar">
+    <h3>السلة 🛒</h3>
+    <div id="cartItems">السلة فارغة</div>
+    <button class="btn-royal" onclick="toggleSide('cartSidebar')">إغلاق</button>
+</div>
+
+<div id="favSidebar" class="sidebar">
+    <h3>المفضلة ❤️</h3>
+    <div id="favItems">لا توجد مفضلات</div>
+    <button class="btn-royal" onclick="toggleSide('favSidebar')">إغلاق</button>
+</div>
+
+<header>
+    <div class="nav-icons">
+        <i class="fas fa-user-circle" onclick="openPopup('accountModal')"></i>
+        <div style="position:relative" onclick="toggleSide('cartSidebar')">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge" id="cartCount">0</span>
+        </div>
+        <i class="fas fa-heart" onclick="toggleSide('favSidebar')"></i>
+        <i class="fas fa-search" onclick="openPopup('searchModal')"></i>
+    </div>
+    <div class="logo-area" id="displayLogoName">الهوية المبتكرة</div>
+</header>
+
+<div class="hero-banner">
+    <h2 id="welcomeText">مرحباً بك</h2>
+    <p>عالم من الاختيارات تليق بك ✨</p>
+</div>
+
+<div class="sections-bar">
+    <div class="sec-item active" onclick="handleSec('الكل', this)">الرئيسية</div>
+    <div class="sec-item" onclick="handleSec('جديد', this)">وصل حديثاً</div>
+    <div class="sec-item" onclick="handleSec('مبيع', this)">الأكثر مبيعاً</div>
+    <div class="sec-item" onclick="handleSec('عروض', this)">العروض</div>
+</div>
+
+<div id="finalProductsGrid" class="products-grid">
+    <p style="text-align:center; grid-column:1/-1; color:gray;">لا توجد منتجات حالياً.</p>
+</div>
+
+<div class="review-section">
+    <h3>تقييم المتجر ⭐</h3>
+    <div id="starsInput" class="stars">
+        <i class="fas fa-star" data-v="1"></i>
+        <i class="fas fa-star" data-v="2"></i>
+        <i class="fas fa-star" data-v="3"></i>
+        <i class="fas fa-star" data-v="4"></i>
+        <i class="fas fa-star" data-v="5"></i>
+    </div>
+    <textarea id="reviewText" placeholder="اكتب رأيك هنا..."></textarea>
+    <button class="btn-royal" style="width:auto; padding:10px 30px" onclick="addReview()">نشر</button>
+    <div id="reviewsList" style="margin-top:15px;"></div>
+</div>
+
+<footer>
+    <p>جميع الحقوق محفوظة لقروب الهوية المبتكرة &copy; 2026</p>
+    <p>للتواصل: <span dir="ltr">056489028</span> 📞</p>
+</footer>
+
+<script>
+    let myReviews = JSON.parse(localStorage.getItem('storeReviews')) || [];
+    let currentStars = 0;
+
+    window.onload = () => { updateUI(); displayReviews(); setupStars(); };
+
+    function saveSettings() {
+        const name = document.getElementById('newStoreName').value;
+        if(name) { 
+            localStorage.setItem('storeName', name); 
+            updateUI(); 
+            closeAll(); 
+        }
+    }
+
+    function updateUI() {
+        const sName = localStorage.getItem('storeName') || "الهوية المبتكرة";
+        document.getElementById('displayLogoName').innerText = sName;
+        document.getElementById('welcomeText').innerText = "مرحباً بك في " + sName;
+    }
+
+    function handleSec(t, b) { 
+        document.querySelectorAll('.sec-item').forEach(s => s.classList. remove('active')); 
+        b.classList.add('active'); 
+    }
+
+    function openPopup(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeAll() { document.querySelectorAll('.modal').forEach(m => m.style.display = 'none'); }
+    function toggleSide(id) { document.getElementById(id).classList.toggle('active'); }
+
+    function setupStars() {
+        document.querySelectorAll('.stars i').forEach(s => {
+            s.onclick = function() {
+                currentStars = this.dataset.v;
+                document.querySelectorAll('.stars i').forEach(star => star.classList.toggle('active', star.dataset.v <= currentStars));
+            };
+        });
+    }
+
+    function addReview() {
+        const txt = document.getElementById('reviewText').value;
+        if(!txt || currentStars == 0) return alert("قيم واكتب تعليق");
+        myReviews.unshift({ txt, stars: currentStars });
+        localStorage.setItem('storeReviews', JSON.stringify(myReviews));
+        document.getElementById('reviewText').value = "";
+        displayReviews();
+    }
+
+    function displayReviews() {
+        document.getElementById('reviewsList').innerHTML = myReviews.map(r => `
+            <div style="border-bottom:1px solid #eee; padding:5px 0;">
+                <div style="color:#FFD700">${'★'.repeat(r.stars)}</div>
+                <p>${r.txt}</p>
+            </div>
+        `).join('');
+    }
+</script>
+</body>
+</html>
+https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css
+https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Cairo:wght@600

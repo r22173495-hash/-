@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الهوية المبتكرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Lalezar&family=Reem+Kufi&family=Jomhuria&family=Aref+Ruqaa&family=Changa&family=El+Messiri&family=Lemonada&family=Katibeh&family=Mada&family=Harmattan&family=Rakkas&family=Lateef&family=Scheherazade+New&family=Almarai:wght@400;700&family=Kufam:wght@400;700&family=Qahiri&family=Vibes&family=Blaka&family=Arellano&display=swap" rel="stylesheet">
+    <style>
+        :root { --primary: #C2185B; --bg: #FFFAFC; }
+        body { background-color: var(--bg); font-family: 'Tajawal', sans-serif; margin: 0; color: #333; overflow-x: hidden; }
+        .container { width: 98%; max-width: 1400px; margin: 20px auto; display: grid; grid-template-columns: 1.5fr 400px; gap: 25px; }
+        .design-section { background: white; padding: 20px; border-radius: 30px; box-shadow: 0 15px 40px rgba(0,0,0,0.05); text-align: center; }
+        .preview-area { background: #fdfdfd; border: 2px dashed #ddd; border-radius: 20px; height: 600px; position: relative; overflow: hidden; display: flex; justify-content: center; align-items: center; width: 100%; }
+        .logo-composer { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
+        #logoImgDisplay { max-width: 95%; max-height: 95%; border-radius: 10px; pointer-events: none; object-fit: contain; }
+        #displayStoreName { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); margin: 0; white-space: nowrap; z-index: 10; cursor: grab; user-select: none; font-size: 50px; color: #ffffff; padding: 10px; background: transparent; border: none; touch-action: none; }
+        .control-panel { background: white; padding: 25px; border-radius: 30px; border: 1px solid #fceef5; box-shadow: 0 10px 30px rgba(0,0,0,0.02); text-align: right; }
+        h2 { color: var(--primary); margin: 0 0 15px 0; font-size: 1.5rem; border-right: 4px solid var(--primary); padding-right: 10px; }
+        label { display: block; margin: 15px 0 8px; font-weight: 700; font-size: 0.9rem; color: #C2185B; }
+        input[type="text"], select { width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid #eee; font-family: 'Tajawal'; outline: none; box-sizing: border-box; }
+        .gallery-box { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; height: 250px; overflow-y: auto; padding: 10px; background: #fafafa; border: 1px solid #eee; border-radius: 15px; margin-top: 10px; }
+        .gallery-item { width: 100%; height: auto; object-fit: contain; border-radius: 8px; cursor: pointer; border: 2px solid transparent; }
+        .btn-main { background: var(--primary); color: white; border: none; padding: 18px; width: 100%; border-radius: 15px; font-size: 1.1rem; font-weight: 700; cursor: pointer; margin-top: 20px; }
+        @media (max-width: 900px) { .container { grid-template-columns: 1fr; } .preview-area { height: 400px; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="design-section">
+            <div class="preview-area">
+                <div class="logo-composer" id="draggableContainer">
+                    <img src="" id="logoImgDisplay" alt="">
+                    <h1 id="displayStoreName">اسم مشروعك</h1>
+                </div>
+            </div>
+        </div>
+        <div class="control-panel">
+            <h2>لوحة التحكم</h2>
+            <label>اسم المشروع:</label>
+            <input type="text" id="inputStoreName" placeholder="اسم مشروعك..." oninput="updateText()">
+            <label>اختر الخط:</label>
+            <select id="fontSelect" onchange="updateStyle()">
+                <option value="'Amiri'">1. الخط الملكي العريق</option>
+                <option value="'Aref Ruqaa'">2. خط الرقعة الكلاسيكي</option>
+                <option value="'Tajawal'">3. خط تجوال العصري</option>
+https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Cairo:wght@400;700&family=Lalezar&family=Reem+Kufi&family=Jomhuria&family=Aref+Ruqaa&family=Changa
+<option value="'Cairo'">4. خط القاهرة الهندسي</option>
+                <option value="'Almarai'">5. خط المراعي الناعم</option>
+                <option value="'Lalezar'">6. خط الفن العريض</option>
+                <option value="'Reem Kufi'">7. الخط الكوفي المطور</option>
+                <option value="'Jomhuria'">8. خط الهيبة والوقار</option>
+                <option value="'El Messiri'">9. الخط الماسي الأنيق</option>
+                <option value="'Lemonada'">10. خط الإبداع السائل</option>
+                <option value="'Katibeh'">11. خط الدواوين القديمة</option>
+                <option value="'Harmattan'">12. خط الصحراء والنقوش</option>
+                <option value="'Rakkas'">13. خط الزخرفة الفنية</option>
+                <option value="'Kufam'">14. خط كوفام الحديث</option>
+                <option value="'Qahiri'">15. خط عبق القاهرة</option>
+                <option value="'Vibes'">16. خط الروح الفني</option>
+                <option value="'Lateef'">17. خط النسخ الرقيق</option>
+                <option value="'Scheherazade New'">18. خط قصص الشرق</option>
+                <option value="'Mada'">19. خط المدى المفتوح</option>
+                <option value="'Changa'">20. خط التقنية والصلابة</option>
+                <option value="'Blaka'">21. خط الجرافيتي العربي</option>
+                <option value="'Vibes', cursive">22. خط الرومانسية</option>
+                <option value="'Cairo', sans-serif">23. خط المشاريع الكبرى</option>
+                <option value="'Amiri', serif">24. خط الوثائق الرسمية</option>
+                <option value="'Tajawal', sans-serif">25. الخط الإعلاني</option>
+                <option value="'Lalezar', cursive">26. خط العناوين البارزة</option>
+                <option value="'Reem Kufi', sans-serif">27. خط شعار الهوية</option>
+                <option value="'Aref Ruqaa', serif">28. خط المخطوطات</option>
+                <option value="'Lemonada', cursive">29. خط التميز الفريد</option>
+                <option value="'Jomhuria', serif">30. خط الفخامة المطلقة</option>
+            </select>
+            <label>اللون والحجم:</label>
+            <div style="display:flex; gap:10px; align-items:center;">
+                <input type="color" id="textColor" value="#ffffff" oninput="updateStyle()" style="width:60px; height:50px; border-radius:10px; border:none; cursor:pointer;">
+                <input type="range" id="fontSize" min="20" max="150" value="50" oninput="updateStyle()" style="flex:1;">
+            </div>
+           // توليد الصور بناءً على طلبك (jpg، مسار images، عرض 200)
+           </script>
+<div class="gallery-container">
+
+    <img src="imagesi/logo1.jpg" alt="Logo 1">
+    <img src="imagesi/logo2.jpg" alt="Logo 2">
+    <img src="imagesi/logo3.jpg" alt="Logo 3">
+    <img src="imagesi/logo4.jpg" alt="Logo 4">
+    <img src="imagesi/logo5.jpg" alt="Logo 5">
+    <img src="imagesi/logo6.jpg" alt="Logo 6">
+    <img src="imagesi/logo7.jpg" alt="Logo 7">
+    <img src="imagesi/logo8.jpg" alt="Logo 8">
+    <img src="imagesi/logo9.jpg" alt="Logo 9">
+    <img src="imagesi/logo10.jpg" alt="Logo 10">
+    <img src="imagesi/logo11.jpg" alt="Logo 11">
+    <img src="imagesi/logo12.jpg" alt="Logo 12">
+    <img src="imagesi/logo13.jpg" alt="Logo 13">
+    <img src="imagesi/logo14.jpg" alt="Logo 14">
+    <img src="imagesi/logo15.jpg" alt="Logo 15">
+    <img src="imagesi/logo16.jpg" alt="Logo 16">
+    <img src="imagesi/logo17.jpg" alt="Logo 17">
+    <img src="imagesi/logo18.jpg" alt="Logo 18">
+    <img src="imagesi/logo19.jpg" alt="Logo 19">
+
+</div>
+        
+            <label>اختر صورة اللوقو:</label>
+            <div class="gallery-box" id="gallery"></div>
+            <label>أو ارفع صورتك:</label>
+            <input type="file" id="uploadImg" accept="image/*" onchange="handleUpload(event)">
+            <button class="btn-main" onclick="goToNextPage()">اعتماد التصميم والانتقال</button>
+        </div>
+    </div>
+    <script>
+        const textDisplay = document.getElementById('displayStoreName');
+        const logoImg = document.getElementById('logoImgDisplay');
+        const container = document.getElementById('draggableContainer');
+        function updateText() { textDisplay.innerText = document.getElementById('inputStoreName').value || "اسم مشروعك"; }
+        function updateStyle() {
+            textDisplay.style.fontFamily = document.getElementById('fontSelect').value;
+            textDisplay.style.color = document.getElementById('textColor').value;
+            textDisplay.style.fontSize = document.getElementById('fontSize').value + "px";
+        }
+        function handleUpload(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) { logoImg.src = e.target.result; }
+                reader.readAsDataURL(file);
+            }
+        }
+        const gallery = document.getElementById('gallery');
+        for (let i = 1; i <= 20; i++) {
+            const img = document.createElement('img');
+    
+            img.className = 'gallery-item';
+            img.onclick = function() { logoImg.src = this.
+src; };
+            gallery.appendChild(img);
+        }
+        let activeDrag = false;
+        function move(e) {
+            if (!activeDrag) return;
+            e.preventDefault();
+            let clientX = e.type.includes('touch') ? e.touches[0].clientX : e.clientX;
+            let clientY = e.type.includes('touch') ? e.touches[0].clientY : e.clientY;
+            const rect = container.getBoundingClientRect();
+            textDisplay.style.left = (clientX - rect.left) + 'px';
+            textDisplay.style.top = (clientY - rect.top) + 'px';
+        }
+        textDisplay.addEventListener('mousedown', () => activeDrag = true);
+        textDisplay.addEventListener('touchstart', () => activeDrag = true);
+        window.addEventListener('mouseup', () => activeDrag = false);
+        window.addEventListener('touchend', () => activeDrag = false);
+        window.addEventListener('mousemove', move, {passive: false});
+        window.addEventListener('touchmove', move, {passive: false});
+        function goToNextPage() { window.location.href = '4.html'; }
+    </script>
+</body>
+</html>

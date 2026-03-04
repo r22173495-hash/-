@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تصميم اللوقو المتقدم</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Tajawal&family=Changa&family=Cairo&family=Amiri&family=El+Messiri&family=Harmattan&family=Markazi+Text&family=Reem+Kufi&family=Scheherazade+New&family=Almarai&family=Lateef&family=Mirza&family=Kufam&family=Noto+Kufi+Arabic&family=Baloo+2&family=Katibeh&family=Vibes&family=Rakkas&family=Aladin&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Tajawal',sans-serif;background:linear-gradient(135deg,#FFD1DC,#E0F7FA);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:20px;}
+.container{background:rgba(255,255,255,0.95);padding:30px 40px;border-radius:20px;max-width:600px;width:90%;text-align:center;box-shadow:0 15px 40px rgba(0,0,0,0.1);}
+h2{font-family:'Changa',sans-serif;font-size:36px;margin-bottom:25px;color:#000;}
+.form-group{margin-bottom:15px;}
+input[type="text"],input[type="color"],select,input[type="file"],input[type="number"]{width:70%;padding:8px;font-size:16px;border-radius:8px;border:1px solid #ccc;margin:5px 0;}
+button{padding:10px 25px;font-size:18px;background:#000;color:#fff;border:none;border-radius:12px;cursor:pointer;transition:0.3s;margin-top:15px;}
+button:hover{background:#333;transform:scale(1.05);}
+#logoPreview{margin-top:25px;border-radius:15px;min-height:250px;display:flex;justify-content:center;align-items:center;overflow:hidden;}
+canvas{border-radius:15px;box-shadow:0 6px 20px rgba(0,0,0,0.1);}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>إنشاء اللوقو المتقدم</h2>
+
+<div class="form-group">
+<label for="logoText">أدخل اسم المشروع:</label><br>
+<input type="text" id="logoText" placeholder="مثلاً: لمسة ملكية">
+</div>
+
+<div class="form-group">
+<label for="textColor">لون النص:</label><br>
+<input type="color" id="textColor" value="#000000">
+</div>
+
+<div class="form-group">
+<label for="fontSize">حجم الخط:</label><br>
+<input type="number" id="fontSize" value="28" min="10" max="100">
+</div>
+
+<div class="form-group">
+<label for="fontType">اختر نوع الخط:</label><br>
+<select id="fontType">
+<option value="Tajawal">Tajawal</option>
+<option value="Changa">Changa</option>
+<option value="Cairo">Cairo</option>
+<option value="Amiri">Amiri</option>
+<option value="El Messiri">El Messiri</option>
+<option value="Harmattan">Harmattan</option>
+<option value="Markazi Text">Markazi Text</option>
+<option value="Reem Kufi">Reem Kufi</option>
+<option value="Scheherazade New">Scheherazade New</option>
+<option value="Almarai">Almarai</option>
+<option value="Lateef">Lateef</option>
+<option value="Mirza">Mirza</option>
+<option value="Kufam">Kufam</option>
+<option value="Noto Kufi Arabic">Noto Kufi Arabic</option>
+<option value="Baloo 2">Baloo 2</option>
+<option value="Katibeh">Katibeh</option>
+<option value="Vibes">Vibes</option>
+<option value="Rakkas">Rakkas</option>
+<option value="Aladin">Aladin</option>
+<option value="Scheherazade New">Scheherazade New</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="presetImages">اختر صورة لوقو جاهزة (أو ارفع صورة من جهازك):</label><br>
+<select id="presetImages">
+<option value="">-- لا شيء --</option>
+<option value="logos/logo1.png">Logo 1</option>
+<option value="logos/logo2.png">Logo 2</option>
+<option value="logos/logo3.png">Logo 3</option>
+<option value="logos/logo4.png">Logo 4</option>
+<option value="logos/logo5.png">Logo 5</option>
+<option value="logos/logo6.png">Logo 6</option>
+<option value="logos/logo7.png">Logo 7</option>
+<option value="logos/logo8.png">Logo 8</option>
+<option value="logos/logo9.png">Logo 9</option>
+<option value="logos/logo10.png">Logo 10</option>
+<option value="logos/logo11.png">Logo 11</option>
+<option value="logos/logo12.png">Logo 12</option>
+<option value="logos/logo13.png">Logo 13</option>
+<option value="logos/logo14.png">Logo 14</option>
+<option value="logos/logo15.png">Logo 15</option>
+<option value="logos/logo16.
+
+png">Logo 16</option>
+<option value="logos/logo17.png">Logo 17</option>
+<option value="logos/logo18.png">Logo 18</option>
+<option value="logos/logo19.png">Logo 19</option>
+<option value="logos/logo20.png">Logo 20</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="uploadImage">رفع صورة من جهازك (اختياري):</label><br>
+<input type="file" id="uploadImage" accept="image/*">
+</div>
+
+<button onclick="createLogo()">إنشاء اللوقو</button>
+<button onclick="downloadLogo()">تحميل اللوقو</button>
+
+<div id="logoPreview">
+<canvas id="logoCanvas" width="500" height="250"></canvas>
+</div>
+</div>
+
+<script>
+const canvas=document.getElementById('logoCanvas');
+const ctx=canvas.getContext('2d');
+let uploadedImage=null;
+let presetImage=null;
+
+document.getElementById('uploadImage').addEventListener('change',function(e){
+const file=e.target.files[0];
+if(!file)return;
+const reader=new FileReader();
+reader.onload=function(ev){
+const img=new Image();
+img.onload=function(){uploadedImage=img;createLogo();}
+img.src=ev.target.result;
+}
+reader.readAsDataURL(file);
+});
+
+document.getElementById('presetImages').addEventListener('change',function(){
+const val=this.value;
+if(val===""){presetImage=null; createLogo(); return;}
+const img=new Image();
+img.onload=function(){presetImage=img; createLogo();}
+img.src=val;
+});
+
+function createLogo(){
+ctx.clearRect(0,0,canvas.width,canvas.height);
+if(uploadedImage){
+ctx.drawImage(uploadedImage,0,0,canvas.width,canvas.height);
+}else if(presetImage){
+ctx.drawImage(presetImage,0,0,canvas.width,canvas.height);
+}else{
+ctx.fillStyle="#ffffff";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+}
+const text=document.getElementById('logoText').value||"اسمك هنا";
+const color=document.getElementById('textColor').value;
+const size=parseInt(document.getElementById('fontSize').value)||28;
+const font=document.getElementById('fontType').value||"Tajawal";
+
+ctx.font=`bold ${size}px ${font}`;
+ctx.fillStyle=color;
+ctx.textAlign="center";
+ctx.textBaseline="middle";
+ctx.fillText(text,canvas.width/2,canvas.height/2);
+}
+
+function downloadLogo(){
+const link=document.createElement('a');
+link.download='logo.png';
+link.href=canvas.toDataURL();
+link.click();
+}
+</script>
+</body>
+</html>
+
